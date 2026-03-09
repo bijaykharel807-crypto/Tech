@@ -16,15 +16,17 @@ import {
   Clock,
   Play
 } from 'lucide-react';
+import { Home } from 'lucide-react';
 
-// --- Mock Data ---
+
+
 const HERO_ARTICLE = {
   id: 1,
   category: "TECH",
   title: "Netflix Acquires 'InterPositive,' Ben Affleck's AI Production Startup—Will It Replace Filmmakers?",
   excerpt: "Netflix has purchased Ben Affleck's Interpositive, an AI production startup best known for developing tools and models.",
   author: "Isaiah Richard",
-  image: "https://www.techtimes.com/articles/315010/20260306/netflix-acquires-interpositive-ben-afflecks-ai-production-startupwill-it-replace-filmmakers.htm"
+  image: "https://static1.moviewebimages.com/wordpress/wp-content/uploads/2024/08/netflix-logo.jpeg"
 };
 
 const TOP_SIDE_ARTICLES = [
@@ -317,7 +319,7 @@ const GAMING_NEWS = [
   }
 ];
 
-// --- Components ---
+
 
 const DetailView = ({ article, onBack }) => (
   <motion.div 
@@ -615,7 +617,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-white font-sans selection:bg-cyan-100 selection:text-cyan-900">
-      {/* Scroll Progress Bar */}
+     
       <motion.div 
         className="fixed top-0 left-0 right-0 h-1 bg-cyan-500 origin-left z-[60]"
         style={{ scaleX }}
@@ -623,7 +625,7 @@ export default function App() {
 
       <Navbar onHome={handleHomeClick} onCategory={handleCategoryClick} />
 
-      {/* Breaking News Ticker */}
+    
       <div className="bg-black text-white py-2 overflow-hidden whitespace-nowrap relative z-40 mt-[64px]">
         <motion.div 
           animate={{ x: [0, -1000] }}
@@ -647,7 +649,6 @@ export default function App() {
             exit={{ opacity: 0 }}
             className="max-w-7xl mx-auto px-4 pt-8"
           >
-            {/* Hero Section */}
             <section className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
               <div className="lg:col-span-2">
                 <ArticleCard 
@@ -670,7 +671,7 @@ export default function App() {
               </div>
             </section>
 
-            {/* Ad Banner - FlexJobs Style */}
+          
             <div className="w-full bg-[#f8f9fa] border border-gray-200 flex flex-col mb-12 group cursor-pointer overflow-hidden relative">
               <div className="flex flex-col md:flex-row items-center">
                 <div className="w-full md:w-1/3 h-48 md:h-64 overflow-hidden">
@@ -712,7 +713,7 @@ export default function App() {
               </div>
             </div>
 
-            {/* Horizontal Grid */}
+          
             <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
               {HORIZONTAL_GRID.map(article => (
                 <ArticleCard 
@@ -723,7 +724,7 @@ export default function App() {
               ))}
             </section>
 
-            {/* Latest Stories Section */}
+        
             <section className="mb-16">
               <SectionHeader title="LATEST STORIES" onCategory={handleCategoryClick} />
               <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
@@ -739,9 +740,9 @@ export default function App() {
               </div>
             </section>
 
-            {/* Two Column Layout */}
+            
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-              {/* Main Content Area */}
+             
               <div className="lg:col-span-2">
                 <section className="mb-16">
                   <SectionHeader title="VIDEO GAMES" onCategory={handleCategoryClick} />
@@ -867,7 +868,7 @@ export default function App() {
                 </section>
               </div>
 
-              {/* Sidebar */}
+        
               <aside className="lg:col-span-1">
                 <section className="mb-12">
                   <SectionHeader title="EDITOR'S PICKS" viewMore={false} />
@@ -913,7 +914,6 @@ export default function App() {
               </aside>
             </div>
 
-            {/* Bottom Ad Banner */}
             <div className="w-full bg-cyan-50 p-8 rounded-lg flex flex-col md:flex-row items-center justify-between gap-6 mb-20">
               <div className="flex items-center gap-6">
                 <div className="w-16 h-16 bg-cyan-500 rounded-xl flex items-center justify-center text-white font-black text-2xl">S</div>
@@ -953,7 +953,6 @@ export default function App() {
 
       <Footer onCategory={handleCategoryClick} />
 
-      {/* 3D Floating Elements for "3D Animation" feel */}
       <div className="fixed inset-0 pointer-events-none z-[-1] overflow-hidden">
         <motion.div 
           animate={{ 
